@@ -33,7 +33,7 @@ Project developed for the course *Developing Portfolio using Python* at ISBAT Un
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/inventory-sales-management-system.git
+git clone https://github.com/josaphat25/inventory-sales-management-system.git
 cd inventory-sales-management-system
 
 python -m venv .venv
