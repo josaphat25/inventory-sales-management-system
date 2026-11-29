@@ -1,0 +1,81 @@
+{% extends "shop/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-3">Dashboard</h3>
+
+<div class="row mb-4">
+  <div class="col-md-4 mb-2">
+    <div class="card text-center"><div class="card-body">
+      <div class="text-muted">Sales today</div>
+      <h3>{{ sales_today|floatformat:0 }} UGX</h3>
+    </div></div>
+  </div>
+  <div class="col-md-4 mb-2">
+    <div class="card text-center"><div class="card-body">
+      <div class="text-muted">Sales this month</div>
+      <h3>{{ month_sales|floatformat:0 }} UGX</h3>
+    </div></div>
+  </div>
+  <div class="col-md-4 mb-2">
+    <div class="card text-center"><div class="card-body">
+      <div class="text-muted">Profit this month</div>
+      <h3 class="text-success">{{ month_profit|floatformat:0 }} UGX</h3>
+    </div></div>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-6 mb-3">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="text-danger">Low-stock alerts</h5>
+      <ul class="list-group list-group-flush">
+        {% for p in low_stock %}
+          <li class="list-group-item d-flex justify-content-between">
+            {{ p.name }}
+            <span class="badge bg-danger">{{ p.quantity }} left</span>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">All products are well stocked.</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="card h-100"><div class="card-body">
+      <h5>Top-selling products</h5>
+      <ul class="list-group list-group-flush">
+        {% for t in top_products %}
+          <li class="list-group-item d-flex justify-content-between">
+            {{ t.product__name }}
+            <span class="badge bg-primary">{{ t.units }} sold</span>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">No sales yet.</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+  <h5>Sales per month</h5>
+  <canvas id="salesChart" height="90"></canvas>
+</div></div>
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_values|json_script:"chart-values" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById("salesChart"), {
+    type: "bar",
+    data: {
+      labels: JSON.parse(document.getElementById("chart-labels").textContent),
+      datasets: [{
+        label: "Sales (UGX)",
+        data: JSON.parse(document.getElementById("chart-values").textContent),
+        backgroundColor: "#0d6efd"
+      }]
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "shop/base.html" %}
+{% block title %}Sales{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Sales</h3>
+  <a href="{% url 'sale_create' %}" class="btn btn-primary">+ New sale</a>
+</div>
+
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>#</th><th>Date</th><th>Served by</th><th class="text-end">Total (UGX)</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for sale in sales %}
+    <tr>
+      <td>{{ sale.id }}</td>
+      <td>{{ sale.date|date:"d M Y, H:i" }}</td>
+      <td>{{ sale.user.username }}</td>
+      <td class="text-end">{{ sale.total_amount|floatformat:0 }}</td>
+      <td class="text-end"><a href="{% url 'sale_detail' sale.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-center text-muted">No sales yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

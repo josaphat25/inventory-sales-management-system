@@ -1,0 +1,38 @@
+{% extends "shop/base.html" %}
+{% block title %}New sale{% endblock %}
+{% block content %}
+<h3 class="mb-3">New sale</h3>
+
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+
+  {% for error in formset.non_form_errors %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endfor %}
+
+  <table class="table bg-white align-middle">
+    <thead>
+      <tr><th>Product</th><th style="width:160px">Quantity</th></tr>
+    </thead>
+    <tbody>
+      {% for form in formset %}
+      <tr>
+        <td>
+          {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+          {{ form.product }}
+          {% for e in form.product.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </td>
+        <td>
+          {{ form.quantity }}
+          {% for e in form.quantity.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <button class="btn btn-primary">Record sale</button>
+  <a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
